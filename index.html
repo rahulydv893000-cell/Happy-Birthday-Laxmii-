@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* General Setup */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: #ffe6ea; /* Soft pink background */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevent scrolling, act like an app */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Phone Container */
+        #app-container {
+            width: 100%;
+            height: 100%;
+            max-width: 450px; /* Limits width on desktop to look like a phone */
+            background: linear-gradient(180deg, #fff0f3 0%, #ffc2d1 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Floating Background Hearts Animation */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 77, 121, 0.2);
+            font-size: 2rem;
+            animation: floatUp 10s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Slides Logic */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease;
+            transform: scale(0.9);
+            z-index: 10;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+        }
+
+        /* Typography & Images */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff4d79;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px white;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            background: rgba(255,255,255,0.6);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .photo-frame {
+            width: 250px;
+            height: 250px;
+            border: 5px solid #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(255, 77, 121, 0.3);
+            margin-bottom: 20px;
+            background-color: #ddd;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Buttons */
+        .btn {
+            background: #ff4d79;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Pacifico', cursive;
+            box-shadow: 0 5px 15px rgba(255, 77, 121, 0.4);
+            transition: transform 0.2s;
+            z-index: 20;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Special CSS for specific slides */
+        #slide4 .fun-text {
+            font-size: 3rem;
+            margin: 10px;
+            display: inline-block;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        <div class="bg-heart" style="left: 10%; animation-duration: 8s;">❤</div>
+        <div class="bg-heart" style="left: 30%; animation-duration: 12s; font-size: 3rem;">❤</div>
+        <div class="bg-heart" style="left: 70%; animation-duration: 10s;">❤</div>
+        <div class="bg-heart" style="left: 90%; animation-duration: 15s; font-size: 1.5rem;">❤</div>
+
+        <div class="slide active" id="slide1">
+            <h1>Hey Beautiful...</h1>
+            <div class="photo-frame">
+                <img src="image/WhatsApp Image 2026-01-06 at 4.29.06 PM (1).jpeg" alt="Intro Photo">
+            </div>
+            <p>I made something special just for you.</p>
+            <button class="btn" onclick="nextSlide(2)">Tap to Open ❤</button>
+        </div>
+
+        <div class="slide" id="slide2">
+            <h1>Happy Birthday!</h1>
+            <p>To the girl who makes my world brighter every single day. I hope your day is as beautiful as your smile.</p>
+            <div class="photo-frame" style="height: 200px; width: 200px; border-radius: 50%;">
+                <img src="image/Gemini_Generated_Image_vryk65vryk65vryk.png" alt="Her Photo">
+            </div>
+            <button class="btn" onclick="nextSlide(3)">Next ➔</button>
+        </div>
+
+        <div class="slide" id="slide3">
+            <h1>Your Cute Memories</h1>
+            <div class="photo-frame" style="transform: rotate(-5deg); margin-bottom: -20px;">
+                <img src="image/WhatsApp Image 2026-01-06 at 4.29.05 PM.jpeg" alt="Memory 1">
+            </div>
+            <div class="photo-frame" style="transform: rotate(5deg); z-index: 5;">
+                <img src="image/WhatsApp Image 2026-01-06 at 4.34.14 PM.jpeg" alt="Memory 2">
+            </div>
+            <p>Every moment is cute just like You .</p>
+            <button class="btn" onclick="nextSlide(4)">Keep Going!</button>
+        </div>
+
+        <div class="slide" id="slide4">
+            <h1>Surprise!</h1>
+            <p>Press the button for a confetti explosion!</p>
+            
+            <button class="btn" id="confettiBtn" onclick="fireConfetti()">Click Me! 🎉</button>
+            
+            <div style="margin-top: 30px;">
+                <span class="fun-text">🎂</span>
+                <span class="fun-text">🎁</span>
+                <span class="fun-text">🎈</span>
+            </div>
+            
+            <button class="btn" style="margin-top: 20px; background: #fff; color: #ff4d79; font-size: 1rem;" onclick="nextSlide(5)">Last One ➔</button>
+        </div>
+
+        <div class="slide" id="slide5">
+            <h1>Happy Birthday Aagain </h1>
+            <p>Have the best birthday ever.The Birthday that can remind you of Mee <br> So Sorry for Today Please Don't Go Away from MEE.</p>
+            <div class="photo-frame">
+                <img src="image/WhatsApp Image 2026-01-02 at 7.53.37 PM.jpeg" alt="Us">
+            </div>
+            <p style="font-weight: bold;">Forever Yours,<br> [Rahul ]</p>
+            <button class="btn" onclick="location.reload()">Replay ↻</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Function to handle slide transitions
+        function nextSlide(slideNumber) {
+            // Hide all slides
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            // Show the target slide
+            const target = document.getElementById('slide' + slideNumber);
+            if(target) {
+                target.classList.add('active');
+            }
+        }
+
+        // Fun Confetti Logic
+        function fireConfetti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var random = function(min, max) {
+            return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+            var timeLeft = animationEnd - Date.now();
+
+            if (timeLeft <= 0) {
+                return clearInterval(interval);
+            }
+
+            var particleCount = 50 * (timeLeft / duration);
+            // since particles fall down, start a bit higher than random
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+            
+            // Also add a little button vibration effect
+            const btn = document.getElementById('confettiBtn');
+            btn.innerHTML = "Woohoo!! 🥳";
+        }
+    </script>
+</body>
+</html>
